@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36408.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Revit2023", "Revit2023\Revit2023.csproj", "{91B630DE-87E6-4802-B1C2-FCD6AF7F65E6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Revit2024", "Revit2024\Revit2024.csproj", "{DEDB8412-55FE-42ED-9700-C9929442D0F1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Revit2025", "Revit2025\Revit2025.csproj", "{C2F5B5C0-B0F3-46B0-A377-E2465DB8666F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Revit2026", "Revit2026\Revit2026.csproj", "{730B6A29-16FD-4021-B5FA-71DB9075CA41}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Installation", "Installation\Installation.csproj", "{6434B1F6-F735-4A6D-AE8D-422D7DE368FD}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Common", "Common\Common.shproj", "{C3FB74A4-83BF-4F76-8116-68D116D2FC92}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{91B630DE-87E6-4802-B1C2-FCD6AF7F65E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91B630DE-87E6-4802-B1C2-FCD6AF7F65E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91B630DE-87E6-4802-B1C2-FCD6AF7F65E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91B630DE-87E6-4802-B1C2-FCD6AF7F65E6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DEDB8412-55FE-42ED-9700-C9929442D0F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DEDB8412-55FE-42ED-9700-C9929442D0F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DEDB8412-55FE-42ED-9700-C9929442D0F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DEDB8412-55FE-42ED-9700-C9929442D0F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C2F5B5C0-B0F3-46B0-A377-E2465DB8666F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C2F5B5C0-B0F3-46B0-A377-E2465DB8666F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C2F5B5C0-B0F3-46B0-A377-E2465DB8666F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C2F5B5C0-B0F3-46B0-A377-E2465DB8666F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{730B6A29-16FD-4021-B5FA-71DB9075CA41}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{730B6A29-16FD-4021-B5FA-71DB9075CA41}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{730B6A29-16FD-4021-B5FA-71DB9075CA41}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{730B6A29-16FD-4021-B5FA-71DB9075CA41}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6434B1F6-F735-4A6D-AE8D-422D7DE368FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6434B1F6-F735-4A6D-AE8D-422D7DE368FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6434B1F6-F735-4A6D-AE8D-422D7DE368FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6434B1F6-F735-4A6D-AE8D-422D7DE368FD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BA2A02F5-7893-4B5D-A587-B677A8A1B31C}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		Common\Common.projitems*{730b6a29-16fd-4021-b5fa-71db9075ca41}*SharedItemsImports = 5
+		Common\Common.projitems*{91b630de-87e6-4802-b1c2-fcd6af7f65e6}*SharedItemsImports = 4
+		Common\Common.projitems*{c2f5b5c0-b0f3-46b0-a377-e2465db8666f}*SharedItemsImports = 5
+		Common\Common.projitems*{dedb8412-55fe-42ed-9700-c9929442d0f1}*SharedItemsImports = 4
+	EndGlobalSection
+EndGlobal

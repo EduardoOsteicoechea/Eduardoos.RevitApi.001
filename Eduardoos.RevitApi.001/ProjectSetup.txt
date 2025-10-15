@@ -1,0 +1,226 @@
+REVIT API MULTIVERSION ADDIN
+
+    1. CREATE THE PROJECT
+
+Open Visual Studio 2022 or later.
+
+On the right side of the start window, click the "Create a new project" option.
+
+On the search box at the top, type "shared project".
+
+Select the C# Shared Project template and click Next.
+
+Set the name of the project, select the location, and click Create.
+
+Now your shared project is created.
+
+
+    2. CREATE THE SUPPORTED REVIT VERSIONS PROJECTS
+
+
+Click over the "View" tab on the top menu, and select "Solution Explorer".
+
+Below the search box, and above the shared project, right click over the solution name.
+
+Hover over the "Add" option, and select "New Project...".
+
+On the Add a new project window, type "class library" in the search box.
+
+Select the "Class Library (.NET Framework)" template for the Revit 2024 and below projects.
+
+For the Revit 2025 and above projects, select the "Class Library" template, but select the .NET 8.0 framework option (.NET 9.0 wont run on Revit 2025).
+
+After selecting the template, click Next.
+
+(For each of the Revit Versions supported) Set the name of the project, select the location, and click Create.
+
+In my case, I'll suport versions 2023, 2024, 2025 and 2026. So I created 4 class library projects.
+
+
+    3. REFERENCE REVIT VERSION PROJECTS TO THE SHARED PROJECT
+
+
+First, right click over each of the Revit version projects, hover over the "Add" option, and select "Reference" or "Project Reference...".
+
+In the Reference Manager window, select the "Shared Projects" option on the left side.
+
+Check the shared project, and click OK.
+
+Now every project receives the code of the shared project.
+
+This also means that compiling each project, or the complete solution, will produce a dll for each Revit version project.
+
+
+    4. ADD THE REVIT API AND NEWTONSOFT REFERENCES TO EACH REVIT VERSION PROJECT
+
+
+Right click over each of the Revit version projects.
+
+Click over the "Manage Nuget Packages..." option.
+
+On the Nuget Package Manager window, click over the "Browse" tab on the top left.
+
+Search for "Revit api" on the top left search box.
+
+Click over the "Revit_All_Main_Versions_API_x64" by Matthew Taylor package.
+
+On the right side, select the version of the package that corresponds to the Revit version of the project.
+
+Press the "Install" button.
+
+Repeat this for each of the Revit version projects, selecting the corresponding Revit API version.
+
+Likewise, search for "Newtonsoft.Json" on the top left search box.
+
+Click over the "Newtonsoft.Json" by dotnetfoundation.
+
+On the right side, select the latest stable version of the package.
+
+You're good to go now.
+
+
+    5. ENABLE WPF SUPPORT IN THE REVIT 2024 AND BELOW VERSION PROJECTS
+
+
+Add references to this assemblies:
+
+- WindowsBase
+- System.Xaml
+- PresentationCore
+- PresentationFramework
+
+To do this, right click over the "Dependencies" node of each of the Revit 2024 and below version projects.
+
+Hover over the "Add" option.
+
+Select "Reference..."
+
+In the Reference Manager window, select "Assemblies" on the left side.
+
+Scroll down the list, and check the indicated assemblies.
+
+
+    6. ENABLE WPF SUPPORT IN THE REVIT 2025 AND BEYOND VERSION PROJECTS
+
+
+Right click over each of the Revit 2025 and beyond version projects.
+
+On the application tab, select on the "Target OS" dropdown, the "Windows" option.
+
+Now double click over the .csproj file of each of the Revit 2025 and beyond version projects.
+
+On the first <PropertyGroup> tag, add this lines:
+
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+
+Also change the <TargetFramework> tag to this:
+
+    <TargetFramework>net8.0-windows7.0</TargetFramework>
+
+Also, add this ItemGroup tag:
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
+    </ItemGroup>
+
+Also set the <Nullable> tag to "disable".
+
+Now save the file.
+
+You should be good to go now.
+
+
+    7. Enable cross version addin detection with a singe .addin manifest file.
+
+
+Right click over each revit version project.
+
+Go to the properties option.
+
+In Both "Assembly Name" and "Default Namespace", set the same name for all the projects.
+
+This will compile all the projects with the same dll name.
+
+This will enable a single .addin manifest file to detect the dll inside of each Revit version because they're name equally.
+
+
+    8. CREATE THE INSTALLER PROJECT
+
+
+Createa a new project in the solution, selecting the "Console" template.
+
+RIght click over the new project, and click the properties option.
+
+Set the "Output type" to "Console Application".
+
+Set the "Target OS" to "Windows".
+
+Set the "Assembly Name" to "Eduardoos.RevitApi.Installation".
+
+Set the "Default Namespace" to "Eduardoos.RevitApi".
+
+Right click over the solution name.
+
+Compile the solution.
+
+You're good to go now.
+
+
+
+
+
+
+
+
+4. CREATE THE REVIT ADDIN CLASS
+
+5. CREATE AN EXTERNAL COMMAND CLASS
+
+6. CREATE THE ADDIN MANIFEST FILE
+
+7. INSTALL INNO SETUP
+
+8. CREATE THE INSTALLER GENERATION PROJECT
+
+9. COMPILE THE SOLUTION AND BUILD THE INSTALLER
+
+10. TEST THE INSTALLER
+
+11. TEST THE ADDIN IN EACH SUPPORTED REVIT VERSION
+
+
+
+
+
+
+First, create a shared project.
+
+Then, create a .NET Framework 4.8 a class library for each <= 2024 Revit versions intended to support.
+
+Likewise, create a .NET class library for each >= 2025 Revit Version that you intend supporting.
+
+On each of this class libraries, both the <= 2024 and >= 2025, download the respective RevitAPI Nuget Package for each version.
+
+Now add a reference to the shared project, in each of the class library projects.
+
+If the RevitAPI dll's are correctly referenced in all of the Revit version projects, they'll be available in the shared project. 
+
+As I understand it, the shared project gets it's namespaces from the projects that reference it. But this also means that all the projects referencing it must incorporate the same dependencies in itself. Only in this way the code can use the required namespaces and compile.
+
+To enable WPF in the Revit 2024 and below projects, Add references to this assemblies
+
+<ItemGroup>
+  ... 
+  <Reference Include="PresentationFramework" />
+</ItemGroup>
+
+To enable WFP in the Revit 2025 and Beyond projects, add this lines to the .csproj file.
+
+<PropertyGroup>
+  ...
+  <UseWPF>true</UseWPF>
+</PropertyGroup>
+<ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
+</ItemGroup>
