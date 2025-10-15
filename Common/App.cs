@@ -22,7 +22,6 @@ namespace Eduardoos.RevitApi
 		{
 			try 
 			{
-				System.Windows.MessageBox.Show($"Shutting Down");
 				return Result.Succeeded;
 			}
 			catch (System.Exception ex)

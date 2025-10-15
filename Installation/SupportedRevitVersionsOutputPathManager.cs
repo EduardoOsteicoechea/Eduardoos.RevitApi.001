@@ -1,8 +1,4 @@
-﻿
-
-using System.Collections.Generic;
-using System.IO;
-using System.Text;
+﻿using System.Text;
 
 namespace Eduardoos.RevitApi
 {
@@ -84,7 +80,7 @@ namespace Eduardoos.RevitApi
 						$"Revit{version}", 
 						"bin",
 						compilationConfiguration
-					);
+						);
 				}
 				else
 				{
@@ -94,7 +90,7 @@ namespace Eduardoos.RevitApi
 						"bin",
 						compilationConfiguration, 
 						"net8.0-windows7.0"
-					);
+						);
 				}
 
 				OutputDirectoriesPaths.Add(version.ToString(), path);
@@ -198,9 +194,5 @@ namespace Eduardoos.RevitApi
 
 			return result.ToString();
 		}
-
-
-
-
 	}
 }
