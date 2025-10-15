@@ -9,6 +9,7 @@ namespace Eduardoos.RevitApi
 			try
 			{
 				System.Windows.MessageBox.Show($"Working");
+				System.Windows.MessageBox.Show($"Creating Tab");
 				return Result.Succeeded;
 			}
 			catch (System.Exception ex)
